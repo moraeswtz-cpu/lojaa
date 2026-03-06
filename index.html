@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iphones do Moraes - Sistema de Pedidos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+            <i class="fa-solid fa-mobile"></i>
+                <h1>Iphones do Moraes</h1>
+            </div>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Iphones do Moraes</h2>
+            <p>O melhor preço do mercado!</p>
+        </section>
+
+        <section class="menu-section">
+            <div class="category-filter">
+                <button class="filter-btn active" data-category="all">Todos</button>
+                <button class="filter-btn" data-category="Iphones">Iphones</button>
+                <button class="filter-btn" data-category="AirPods">AirPods</button>
+                <button class="filter-btn" data-category="Apple Watchs">Apple Watchs</button>       
+                <button class="filter-btn" data-category="MacBook">MacBook</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Itens serão inseridos via JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal do Carrinho -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Seu Carrinho</h2>
+                <button type="button" class="close-cart" aria-label="Fechar carrinho"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Itens do carrinho serão inseridos aqui -->
+            </div>
+            <div class="cart-total">
+                <h3>Total: <span id="cartTotal">R$ 0,00</span></h3>
+            </div>
+            <div class="cart-actions">
+                <button class="btn-clear" id="clearCart">Limpar Carrinho</button>
+                <button class="btn-checkout" id="checkoutBtn">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Finalização -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <h2>Finalizar Pedido</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="studentName">Seu nome:</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="class">Cpf:</label>
+                    <input type="text" id="class" required>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Forma de Pagamento:</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Selecione</option>
+                        <option value="dinheiro">Dinheiro</option>
+                        <option value="cartao">Cartão</option>
+                        <option value="pix">PIX</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="observations">Observações:</label>
+                    <textarea id="observations" rows="3"></textarea>
+                </div>
+                <div class="order-summary" id="orderSummary">
+                    <!-- Resumo do pedido será inserido aqui -->
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeCheckoutModal()">Cancelar</button>
+                    <button type="submit" class="btn-confirm">Confirmar Pedido</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
